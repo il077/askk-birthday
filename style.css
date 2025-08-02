@@ -1,0 +1,135 @@
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+.container {
+  position: relative;
+  z-index: 2;
+}
+h1, h2 {
+  margin-top: 20px;
+}
+.cake {
+  width: 150px;
+  height: 100px;
+  background: #ffb6c1;
+  margin: 30px auto;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 0 20px red;
+}
+.layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.layer1 {
+  top: 0;
+  height: 33%;
+  background: #ffc0cb;
+  border-radius: 10px 10px 0 0;
+}
+.layer2 {
+  top: 33%;
+  height: 67%;
+  background: #ff69b4;
+  border-radius: 0 0 10px 10px;
+}
+.candles {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+.candle {
+  width: 10px;
+  height: 40px;
+  background: white;
+  position: relative;
+}
+.flame {
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -15px;
+  left: 0;
+  animation: flicker 0.7s infinite;
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+.photo {
+  max-width: 80%;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 30px red;
+}
+.hidden {
+  display: none;
+}
+.gift {
+  font-size: 80px;
+  cursor: pointer;
+  margin-top: 30px;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+#note p {
+  font-size: 20px;
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.number {
+  font-size: 30px;
+  color: white;
+  font-weight: bold;
+  position: relative;
+  top: -70px;
+  padding: 5px 8px;
+  background: #fff;
+  border-radius: 5px;
+  margin: 0 5px;
+  box-shadow: 0 0 10px red;
+}
+.number::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  animation: flicker 0.7s infinite;
+}
+
+.number.no-flame::before {
+  display: none;
+}
